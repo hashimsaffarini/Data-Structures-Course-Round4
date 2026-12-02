@@ -180,5 +180,64 @@ public class BST {
         rightViewHelper(root.left, level + 1, list);
     }
 
+    void printLevel(Node root, int level) {
+        if (root == null) return;
+        if (level == 0) {
+            System.out.print(root.val + " ");
+            return;
+        }
+        printLevel(root.left, level - 1);
+        printLevel(root.right, level - 1);
+    }
 
+    void printAllLevels(Node root) {
+        int h = height(root) - 1;
+        for (int i = 0; i < h; i++) {
+            printLevel(root, i);
+            System.out.println();
+        }
+    }
+
+    int height(Node root) {
+        if (root == null) {
+            return 0;
+        }
+        return 1 + Math.max(height(root.left), height(root.right));
+    }
+
+    boolean isFull(Node root) {
+        if (root == null) return true;
+        if (isLeaf(root)) return true;
+        if (root.left != null && root.right != null) {
+            return isFull(root.left) && isFull(root.right);
+        }
+        return false;
+    }
+
+    boolean isComplete(Node root, int index, int count) {
+        if (root == null) return true;
+        if (index >= count) return false;
+        return isComplete(root, index * 2 + 1, count) && isComplete(root, index * 2 + 2, count);
+    }
+
+    boolean isComplete() {
+        return isComplete(root, 0, count());
+    }
+
+
+    boolean isPerfect(Node root, int depth, int level) {
+        if (root == null) return true;
+        if (isLeaf(root)) {
+            return depth == level;
+        }
+        if (root.left == null || root.right == null) {
+            return false;
+        }
+        return isPerfect(root.left, depth, level + 1) && isPerfect(root.right, depth, level + 1);
+    }
+
+    boolean isPerfect() {
+        return isPerfect(root, height(root), 1);
+    }
 }
+
