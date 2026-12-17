@@ -1,9 +1,6 @@
 package tree;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
+import java.util.*;
 
 public class BST {
 
@@ -239,5 +236,44 @@ public class BST {
     boolean isPerfect() {
         return isPerfect(root, height(root), 1);
     }
+
+    public static void inorder(Node root, ArrayList<Integer> list) {
+        if (root == null) return;
+        inorder(root.left, list);
+        list.add(root.val);
+        inorder(root.right, list);
+    }
+
+    static int kthSmallest(Node root, int k) {
+        ArrayList<Integer> list = new ArrayList<>();
+        inorder(root, list);
+        return list.get(k - 1);
+    }
+
+    boolean findSum(Node root, int target, HashSet<Integer> set) {
+        if (root == null) return false;
+        if (set.contains(target - root.val)) return true;
+        set.add(root.val);
+        return findSum(root.left, target, set) || findSum(root.right, target, set);
+    }
+
+    static void countFreq(Node root, HashMap<Integer, Integer> mp) {
+        if (root == null) return;
+        mp.put(root.val, mp.getOrDefault(root.val, 0) + 1);
+        countFreq(root.left, mp);
+        countFreq(root.right, mp);
+    }
+
+//    int comp(T element){
+//        int index = Math.abs(element.hashCode()) % table.size();
+//        int count  = 0;
+//        for(int item : table.get(index)){
+//            count++;
+//            if(item.equals(element)){
+//                return count;
+//            }
+//        }
+//        return count;
+//    }
 }
 
